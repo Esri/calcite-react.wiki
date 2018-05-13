@@ -1,8 +1,8 @@
 ## Problem
-Difficult to pass props from a parent component to all its child components that need it
+Typical CSS UI libraries use classes on top level components in order to display with a desired style variant, Calcite-React's components rely on javascript properties to configure these UI changes. Because a prop may be needed on several child components for everything to display correctly we need to pass these props automatically so the user doesn't have to manually add `wide` to every sub component of a `Card`.
 
 ## Solution
-A Higher Order Component (HOC) can standardize this practice with minimal configuration
+By using a Higher Order Component (HOC) we can standardize the structure of our components and the props to be passed to each sub component. `withProps` is a HOC that takes a single argument (an object with our config of sub components and the props to be passed) and returns a function that in turn takes our Component as an argument and returns a Component with our desired functionality.
 
 ## Implementation
 ```
